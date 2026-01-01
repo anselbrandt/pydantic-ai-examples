@@ -5,14 +5,17 @@ from __future__ import annotations
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
+from dotenv import load_dotenv
 from pydantic_ai import Agent
 from pydantic_ai.ui.ag_ui.app import AGUIApp
 
-agent = Agent('openai:gpt-5-mini')
+load_dotenv()
+
+agent = Agent("openai:gpt-5-mini")
 
 
 @agent.tool_plain
-async def current_time(timezone: str = 'UTC') -> str:
+async def current_time(timezone: str = "UTC") -> str:
     """Get the current time in ISO format.
 
     Args:
